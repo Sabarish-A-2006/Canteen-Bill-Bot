@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canteen Bill Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-accent"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CB</span>
+        <div>
+          <h1>Canteen Bill Bot</h1>
+          <p>Queue-less campus orders</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="student">Student</button>
+        <button class="nav-btn" data-view="admin">Admin</button>
+      </nav>
+    </header>
+
+    <main class="app">
+      <section id="student-view" class="view active">
+        <div class="grid">
+          <div class="panel">
+            <h2>Student Login</h2>
+            <p class="muted">Use your Register/Roll Number to continue.</p>
+            <form id="student-login" class="form">
+              <label>
+                Register / Roll Number
+                <input
+                  type="text"
+                  id="student-id"
+                  placeholder="21CS1234"
+                  required
+                />
+              </label>
+              <button class="primary" type="submit">Continue</button>
+            </form>
+            <div id="student-profile" class="card hidden"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Menu</h2>
+              <div class="chip-group" id="menu-filters">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="veg">Veg</button>
+                <button class="chip" data-filter="beverage">Beverage</button>
+                <button class="chip" data-filter="snack">Snack</button>
+              </div>
+            </div>
+            <div id="menu-grid" class="menu-grid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Cart</h2>
+              <span class="pill" id="cart-count">0 items</span>
+            </div>
+            <div id="cart-items" class="list"></div>
+            <div class="totals">
+              <div>
+                <span>Total</span>
+                <strong id="cart-total">₹0</strong>
+              </div>
+              <button id="pay-btn" class="primary" disabled>
+                Pay & Get QR
+              </button>
+            </div>
+            <div class="payment-note">UPI / Razorpay / Stripe simulation</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel">
+            <h2>Order Status</h2>
+            <div id="order-status" class="status-card empty">
+              No active order yet.
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Order History</h2>
+            <div id="order-history" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-view" class="view">
+        <div class="grid">
+          <div class="panel">
+            <h2>Admin Login</h2>
+            <p class="muted">Use staff credentials to manage orders.</p>
+            <form id="admin-login" class="form">
+              <label>
+                Staff ID
+                <input
+                  type="text"
+                  id="admin-id"
+                  placeholder="canteen-admin"
+                  required
+                />
+              </label>
+              <label>
+                Password
+                <input
+                  type="password"
+                  id="admin-pass"
+                  placeholder="••••••"
+                  required
+                />
+              </label>
+              <button class="primary" type="submit">Login</button>
+            </form>
+            <div id="admin-profile" class="card hidden"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Menu Manager</h2>
+              <button id="add-item" class="ghost">Add Item</button>
+            </div>
+            <div id="admin-menu" class="list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Incoming Orders</h2>
+              <span class="pill" id="order-count">0</span>
+            </div>
+            <div id="admin-orders" class="list"></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel">
+            <h2>QR Verification</h2>
+            <p class="muted">Paste or scan the Order ID encoded in the QR.</p>
+            <div class="form inline">
+              <input type="text" id="qr-input" placeholder="ORDER-2026-0001" />
+              <button id="verify-btn" class="primary">Verify</button>
+            </div>
+            <div id="verify-result" class="card muted"></div>
+          </div>
+          <div class="panel">
+            <h2>Daily Sales Summary</h2>
+            <div id="sales-summary" class="summary"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="payment-modal" class="modal hidden">
+      <div class="modal-card">
+        <h3>Complete Payment</h3>
+        <p class="muted">Choose a method to simulate payment.</p>
+        <div class="payment-options">
+          <button class="pay-option" data-method="UPI">UPI</button>
+          <button class="pay-option" data-method="Razorpay">Razorpay</button>
+          <button class="pay-option" data-method="Stripe">Stripe</button>
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-payment" class="ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="qr-modal" class="modal hidden">
+      <div class="modal-card wide">
+        <div class="qr-layout">
+          <div>
+            <h3>Pickup QR</h3>
+            <div id="qr-code" class="qr-box"></div>
+            <button id="download-qr" class="ghost">Download QR</button>
+          </div>
+          <div id="qr-details" class="qr-details"></div>
+        </div>
+        <div class="modal-actions">
+          <button id="close-qr" class="primary">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

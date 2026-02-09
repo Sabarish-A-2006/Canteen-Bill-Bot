@@ -1,0 +1,19 @@
+{
+  "menu": [
+    {
+      "id": "m1",
+      "name": "Masala Dosa",
+      "price": 55,
+      "category": "veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1668236543090-1e0b263e0541?auto=format&fit=crop&w=800&q=80"
+    }
+  ],
+  "orders": [],
+  "admins": [
+    {
+      "id": "canteen-admin",
+      "password": "canteen123"
+    }
+  ]
+}
